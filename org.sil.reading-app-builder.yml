@@ -137,6 +137,8 @@ modules:
       # The source has to be private due to agreements with copyright holders of content being included by end users
       - mkdir /app/reading-app-builder
       - tar xf reading-app-builder.tgz -C /app/reading-app-builder
+      # TEMP: fix metainfo.xml
+      - python3 fix-metainfo.py /app/reading-app-builder/flatpak/org.sil.reading-app-builder.metainfo.xml
       # Icons, desktop entry, metainfo and runner script
       - install -Dm644 /app/reading-app-builder/app-icons/reading-app-builder.png
         /app/share/icons/hicolor/128x128/apps/org.sil.reading-app-builder.png
@@ -160,12 +162,16 @@ modules:
           - exec /app/jre/bin/java -Djava.io.tmpdir="/var/tmp" --module-path "/app/lib/openjfx"
             --add-modules javafx.web,javafx.fxml,javafx.swing,javafx.media --add-opens=javafx.fxml/javafx.fxml=ALL-UNNAMED
             -jar /app/reading-app-builder/bin/reading-app-builder.jar "$@"
+      # TEMP: AppStream metainfo workaround
+      - type: file
+        path: scripts/fix-metainfo.py
+        dest-filename: fix-metainfo.py
       # App Builder prebuilt binaries (updated by flathubbot via x-checker-data)
       - type: file
         only-arches:
           - x86_64
-        url: https://sil-app-builders-linux-artifacts.s3.amazonaws.com/master/160/reading-app-builder.tgz
-        sha256: 5176682580cd90fbabc2f0ddc16df3bd397e68496d704d337d31fe4fcd7bf7aa
+        url: https://sil-app-builders-linux-artifacts.s3.amazonaws.com/master/161/reading-app-builder.tgz
+        sha256: e179915a08cf3c24d0a77e8152c6210a3bf608d8a0f6e7950f63db7d7a8d43f9
         x-checker-data:
           type: json
           url: https://sil-app-builders-linux-artifacts.s3.amazonaws.com/latest/flatpak.json
